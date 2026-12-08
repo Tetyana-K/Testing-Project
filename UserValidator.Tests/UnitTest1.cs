@@ -1,7 +1,7 @@
 ﻿using User;
 namespace UserValidator.Tests
 {
-    public class Tests
+    public class UserValidatorTests
     {
         [TestCase(17, false)]
         [TestCase(18, true)]
@@ -10,10 +10,13 @@ namespace UserValidator.Tests
         [TestCase(-5, false)]
         public void IsValidAge_Test(int age, bool expected)
         {
+            // Arrange
             var validator = new User.UserValidator();
 
+            // Act
             bool result = validator.IsValidAge(age);
 
+            // Assert
             Assert.That(result, Is.EqualTo(expected));
         }
 
@@ -24,10 +27,13 @@ namespace UserValidator.Tests
         [TestCase(null!, false)]
         public void IsValidEmail_Test(string email, bool expected)
         {
+            // Arrange
             var validator = new User.UserValidator();
 
+            //Act
             bool result = validator.IsValidEmail(email);
 
+            // Assert
             Assert.That(result, Is.EqualTo(expected));
         }
 

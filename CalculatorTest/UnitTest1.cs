@@ -11,7 +11,7 @@ namespace CalculatorTest
         [SetUp]
         public void Setup()
         {
-            calc = new Calculator(); //  на початку тесту буде створено об'єкт Калькулятора
+            calc = new Calculator(); //  на початку кожного тесту буде створено об'єкт Калькулятора
         }
 
         [Test]
@@ -29,7 +29,7 @@ namespace CalculatorTest
             int expectedResult = first + second;
 
             // Assert - перевірка
-            Assert.That(result, Is.EqualTo(expectedResult)); //  перевірка чи фактичний результат співпадає з очікуваним
+            Assert.That(result, Is.EqualTo(expectedResult), "Result should be sum of two numbers!!!"); //  перевірка чи фактичний результат співпадає з очікуваним
             
             //Assert.Pass();
         }
@@ -47,6 +47,7 @@ namespace CalculatorTest
         [TestCase(10, 5, 50)]
         [TestCase(-2, 1, -2)]
         [TestCase(0, 3, 3)] // невірний набір даних
+        //[Ignore("Ignore for now")]
         public void MultTest(int a, int b, int expected)
         {
             // Arrange + Action
@@ -72,15 +73,18 @@ namespace CalculatorTest
         }
 
         [Test]
-        public void Divide_ByZero_ThrowsException()
+        public void Divide_ByZero_ThrowsException() // негативний тест
         {
+            // Arrange
             //var calculator = new Calculator();
-
+            
+            int a = 10;
+            int b = 0;
             //Assert.Throws<DivideByZeroException>(
             //    () => calculator.Div(10, 0));
 
             Assert.Throws<DivideByZeroException>(
-                () => calc.Div(10, 0), "Error: expected exception DivideByZeroException");
+                () => calc.Div(a, b), "Error: expected exception DivideByZeroException");
         }
 
 
@@ -99,7 +103,7 @@ namespace CalculatorTest
             calc = null!;
         }
 
-        private static IEnumerable<TestCaseData> TestData()
+        private static IEnumerable<TestCaseData> TestData() // метод підготовки даних для тесту додавання
         {
             yield return new TestCaseData(2, 3, 5);
             yield return new TestCaseData(5, 5, 10);
